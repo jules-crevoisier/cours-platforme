@@ -11,7 +11,7 @@
 /* Lecture sobre (Notion / GitBook) : corps 17 px en graisse normale, interligne 1,6, titres mesurés.
    Le préfixe long bat la spécificité des règles « titre » de BlockNote (data-prev-type, --level). */
 .bn-root.cours-editor {
-  --bn-font-family: var(--ff-read), var(--font-sans);
+  --bn-font-family: var(--font-sans);
 }
 .bn-root.cours-editor .bn-block-outer > .bn-block > .bn-block-content {
   font-size: 0.9444rem; /* 17 px avec la racine à 18 px */

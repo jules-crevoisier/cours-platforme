@@ -40,7 +40,7 @@ export function PageOutline() {
 
   return (
     <nav aria-labelledby="sur-cette-page" className="text-sm">
-      <h2 id="sur-cette-page" className="px-3 text-sm font-semibold text-muted">
+      <h2 id="sur-cette-page" className="px-3 font-mono text-xs font-medium tracking-wide text-muted uppercase">
         Sur cette page
       </h2>
       <ul className="mt-1 flex flex-col">

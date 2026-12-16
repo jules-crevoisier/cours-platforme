@@ -19,8 +19,8 @@ export function Rail({ items }: { items: NavItem[] }) {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cx(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[0.6875rem] leading-none transition-colors",
-              active ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-sunken hover:text-ink",
+              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-0 py-2 font-mono text-[0.5625rem] leading-none uppercase transition-colors",
+              active ? "bg-hi font-bold text-hi-ink" : "text-rail-ink/75 hover:bg-white/10 hover:text-rail-ink",
             )}
           >
             <Icon name={item.icon} size={22} />

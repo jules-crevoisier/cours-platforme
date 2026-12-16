@@ -31,16 +31,16 @@ export async function AppShell({ user, theme, children }: { user: CurrentUser; t
   return (
     <div className="min-h-[100dvh] lg:pl-20 print:pl-0">
       {/* ── Rail d'icônes (≥ 1024 px) ── */}
-      <div className="shell-sidebar fixed inset-y-0 left-0 z-20 hidden w-20 flex-col items-stretch border-r border-line bg-surface py-3 lg:flex">
+      <div className="shell-sidebar fixed inset-y-0 left-0 z-20 hidden w-20 flex-col items-stretch bg-rail py-3 lg:flex">
         <Link href="/" className="mb-4 flex min-h-12 items-center justify-center" title="Accueil">
-          <Wordmark labelClassName="hidden" />
+          <Wordmark labelClassName="hidden" onDark />
           <span className="sr-only">Cours &amp; SAÉ — accueil</span>
         </Link>
         <Rail items={railItems(user.role)} />
       </div>
 
       {/* ── Barre haute (≥ 1024 px) : recherche, notifications, compte ── */}
-      <header className="shell-topbar-d sticky top-0 z-10 hidden h-16 items-center gap-3 border-b border-line bg-surface/95 px-12 backdrop-blur lg:flex">
+      <header className="shell-topbar-d sticky top-0 z-10 hidden h-16 items-center gap-3 border-b border-line bg-bg/90 px-12 backdrop-blur lg:flex">
         <div className="w-full max-w-lg">
           <SearchField />
         </div>
@@ -140,7 +140,7 @@ function Avatar({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent text-xs font-bold"
+      className="flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-edge bg-hi text-hi-ink text-xs font-bold"
     >
       {initials(name)}
     </span>

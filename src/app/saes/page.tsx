@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { canCreateSae, canManageSae, isAdmin } from "@/lib/permissions";
 import { SAE_GAP_LABELS, saeGaps } from "@/lib/coverage";
-import { EmptyState, PageHeader, StatusBadge, Swatch } from "@/components/ui";
+import { Cover, EmptyState, PageHeader, StatusBadge } from "@/components/ui";
 
 export const metadata: Metadata = { title: "SAÉ" };
 
@@ -79,14 +79,14 @@ export default async function SaesPage({ searchParams }: PageProps<"/saes">) {
         <nav aria-label="Filtrer les SAÉ" className="flex flex-wrap gap-2">
           <Link
             href="/saes"
-            className={`btn ${onlyIncomplete ? "btn-ghost" : "btn-primary"}`}
+            className="chip"
             aria-current={onlyIncomplete ? undefined : "page"}
           >
             Toutes ({all.length})
           </Link>
           <Link
             href="/saes?filtre=a-completer"
-            className={`btn ${onlyIncomplete ? "btn-primary" : "btn-ghost"}`}
+            className="chip"
             aria-current={onlyIncomplete ? "page" : undefined}
           >
             À compléter ({incompleteCount})
@@ -99,20 +99,15 @@ export default async function SaesPage({ searchParams }: PageProps<"/saes">) {
           {onlyIncomplete ? "Aucune SAÉ à compléter : toutes ont des jalons, des dates et des AC visés." : "Aucune SAÉ."}
         </EmptyState>
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {saes.map(({ sae, gaps }) => (
             <li key={sae.id}>
-              <Link
-                href={`/saes/${sae.id}`}
-                className="card flex h-full min-h-11 items-start gap-4 transition-colors hover:border-ink"
-              >
-                <Swatch seed={sae.id} text={sae.code ?? sae.title} />
-                <div className="flex min-w-0 flex-col gap-1">
-                  {sae.code && <span className="text-sm text-muted">{sae.code}</span>}
-                  <h2 className="text-lg break-words">{sae.title}</h2>
-                  {(sae.semester || !sae.published || gaps.length > 0) && (
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-                      {sae.semester && <span>Semestre {sae.semester}</span>}
+              <Link href={`/saes/${sae.id}`} className="card flex h-full flex-col overflow-hidden p-0">
+                <Cover seed={sae.id} text={sae.code ?? sae.title} label={sae.semester ? `Semestre ${sae.semester}` : "SAÉ"} />
+                <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+                  <h2 className="text-xl break-words">{sae.title}</h2>
+                  {(!sae.published || gaps.length > 0) && (
+                    <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
                       {!sae.published && <StatusBadge tone="warn">Brouillon</StatusBadge>}
                       {gaps.map((g) => (
                         <StatusBadge key={g} tone="warn">
