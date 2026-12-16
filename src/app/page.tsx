@@ -75,29 +75,39 @@ export default async function Home() {
   const greeting = hour >= 18 || hour < 5 ? "Bonsoir" : "Bonjour";
 
   return (
-    <div className="flex flex-col gap-10">
-      <h1 className="text-3xl break-words md:text-4xl">
-        {greeting} {firstName}
-      </h1>
+    <div className="flex flex-col gap-12">
+      <header className="flex flex-col gap-3">
+        <p className="font-mono text-xs tracking-wide text-muted uppercase">
+          {new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(now)}
+        </p>
+        <h1 className="text-5xl break-words md:text-6xl">
+          {greeting} <span className="bg-hi px-2 text-hi-ink">{firstName}</span>
+        </h1>
+      </header>
 
       {resume && (
-        <section aria-labelledby="reprendre" className="flex max-w-3xl flex-col gap-4">
-          <h2 id="reprendre" className="text-xl">
+        <section aria-labelledby="reprendre" className="max-w-4xl">
+          <h2 id="reprendre" className="sr-only">
             Reprendre
           </h2>
-          <div className="card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 flex-col gap-1">
-              <span className="text-sm break-words text-muted">{resume.courseTitle}</span>
-              <span className="text-lg font-semibold break-words">{resume.pageTitle}</span>
-              <span className="text-sm text-muted">
+          <Link
+            href={`/courses/${resume.slug}/pages/${resume.pageId}`}
+            className="group flex flex-col gap-6 rounded-2xl border-[1.5px] border-edge bg-accent p-6 text-accent-ink no-underline transition-[translate,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[var(--stamp-lg)] md:flex-row md:items-end md:justify-between md:p-8"
+          >
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="font-mono text-xs tracking-wide uppercase opacity-90">Reprendre · {resume.courseTitle}</span>
+              <span className="font-display text-3xl leading-tight font-bold tracking-tight break-words md:text-4xl">
+                {resume.pageTitle}
+              </span>
+              <span className="text-sm opacity-90">
                 {resume.progress.read} lue{resume.progress.read > 1 ? "s" : ""} sur {resume.progress.total}
               </span>
             </div>
-            <Link href={`/courses/${resume.slug}/pages/${resume.pageId}`} className="btn btn-primary shrink-0">
-              Reprendre
+            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-[1.5px] border-edge bg-hi px-5 font-semibold text-hi-ink shadow-[var(--stamp)] transition-transform group-hover:translate-x-0.5">
+              Reprendre <span aria-hidden="true">→</span>
               <span className="sr-only"> : {resume.pageTitle}</span>
-            </Link>
-          </div>
+            </span>
+          </Link>
         </section>
       )}
 

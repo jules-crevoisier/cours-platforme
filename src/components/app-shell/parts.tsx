@@ -3,15 +3,20 @@ import { Icon } from "@/components/ui/icon";
 import { cx } from "@/components/ui/cx";
 import type { ResolvedFavorite } from "@/lib/favorites";
 
-/** Logo : carré bleu « M » + nom de la plateforme */
-export function Wordmark({ className, labelClassName }: { className?: string; labelClassName?: string }) {
+/** Logo : monogramme « M » surligné jaune cerné d'encre + nom de la plateforme en titre éditorial */
+export function Wordmark({ className, labelClassName, onDark }: { className?: string; labelClassName?: string; onDark?: boolean }) {
   return (
     <span className={cx("flex items-center gap-2.5", className)}>
-      <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" className="shrink-0">
-        <rect width="32" height="32" rx="9" fill="var(--accent)" />
-        <path d="M7 24V8h4l5 8 5-8h4v16h-4v-9.5L16 21l-5-6.5V24z" fill="var(--accent-ink)" />
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" className="shrink-0">
+        <rect x="1" y="1" width="30" height="30" rx="6" fill="var(--hi)" stroke={onDark ? "var(--hi)" : "var(--edge)"} strokeWidth="2" />
+        <path d="M7 24V8h4l5 8 5-8h4v16h-4v-9.5L16 21l-5-6.5V24z" fill="var(--hi-ink)" />
       </svg>
-      <span className={cx("text-base leading-none font-bold tracking-tight whitespace-nowrap text-ink", labelClassName)}>
+      <span
+        className={cx(
+          "font-display text-lg leading-none font-bold tracking-tight whitespace-nowrap text-ink",
+          labelClassName,
+        )}
+      >
         Cours &amp; SAÉ
       </span>
     </span>
@@ -33,7 +38,7 @@ export function NotificationBell({ count, className }: { count: number; classNam
       {count > 0 && (
         <span
           aria-hidden="true"
-          className="absolute top-1.5 right-1.5 flex h-4.5 min-w-4.5 items-center justify-center bg-accent px-1 text-[11px] leading-none font-bold text-accent-ink"
+          className="absolute top-1.5 right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-sm bg-accent px-1 text-[11px] leading-none font-bold text-accent-ink"
         >
           {count > 99 ? "99+" : count}
         </span>

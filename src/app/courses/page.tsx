@@ -4,7 +4,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { canCreateCourse, canEditCourse, isAdmin, isStaff } from "@/lib/permissions";
-import { EmptyState, PageHeader, StatusBadge, Swatch } from "@/components/ui";
+import { Cover, EmptyState, PageHeader, StatusBadge } from "@/components/ui";
 import { publishCourses } from "./bulk-actions";
 import { SEMESTERS, parseSemester, semesterLabel } from "@/lib/semesters";
 import { parsePage } from "./_lib/pagination";
@@ -88,8 +88,8 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
           {onlyDrafts && <input type="hidden" name="etat" value="brouillons" />}
           {semester && <input type="hidden" name="semestre" value={semester} />}
           <label className="grid gap-1 text-sm">
-            <span className="label">Rechercher un cours</span>
-            <input type="search" name="q" defaultValue={q} maxLength={100} className="input min-h-11" />
+            <span className="sr-only">Rechercher un cours</span>
+            <input type="search" name="q" defaultValue={q} maxLength={100} placeholder="Rechercher un cours" className="input min-h-11 w-64" />
           </label>
           <button type="submit" className="btn min-h-11">
             Rechercher
@@ -99,14 +99,14 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
           <nav aria-label="Filtrer les cours" className="flex flex-wrap gap-2">
             <Link
               href={q ? `/courses?q=${encodeURIComponent(q)}` : "/courses"}
-              className={`btn ${onlyDrafts ? "btn-ghost" : "btn-primary"}`}
+              className="chip"
               aria-current={onlyDrafts ? undefined : "page"}
             >
               Tous
             </Link>
             <Link
               href={`/courses?etat=brouillons${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-              className={`btn ${onlyDrafts ? "btn-primary" : "btn-ghost"}`}
+              className="chip"
               aria-current={onlyDrafts ? "page" : undefined}
             >
               Brouillons ({draftsTotal})
@@ -126,7 +126,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
             <Link
               key={s.value || "all"}
               href={params.toString() ? `/courses?${params}` : "/courses"}
-              className={`btn ${active ? "btn-primary" : "btn-ghost"}`}
+              className="chip"
               aria-current={active ? "page" : undefined}
             >
               {s.label}
@@ -150,23 +150,22 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
               </p>
             </div>
           )}
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {courses.map((course) => (
               <li key={course.id} className="flex flex-col gap-2">
                 <Link
                   href={`/courses/${course.slug}`}
-                  className="card flex h-full min-h-11 items-start gap-4 transition-colors hover:border-ink"
+                  className="card flex h-full flex-col overflow-hidden p-0"
                 >
-                  <Swatch seed={course.id} text={course.title} />
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <h2 className="text-lg break-words">{course.title}</h2>
+                  <Cover seed={course.id} text={course.title} label={course.semester ? (semesterLabel(course.semester) ?? undefined) : undefined} />
+                  <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+                    <h2 className="text-xl break-words">{course.title}</h2>
                     {course.summary && <p className="line-clamp-2 text-muted break-words">{course.summary}</p>}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+                    <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-xs tracking-wide text-muted uppercase">
                       <span>
                         {course._count.pages} page{course._count.pages > 1 ? "s" : ""}
                       </span>
                       <span>{course.owner.name}</span>
-                      {course.semester && <StatusBadge tone="accent">{semesterLabel(course.semester)}</StatusBadge>}
                       {!course.published && <StatusBadge tone="warn">Brouillon</StatusBadge>}
                     </div>
                   </div>

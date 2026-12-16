@@ -14,4 +14,4 @@ export { DeadlineChip } from "./deadline-chip";
 export { EmptyState } from "./empty-state";
 export { MilestoneSteps, type StepMilestone, type MilestoneStatus } from "./milestone-steps";
 export { Tabs, type TabItem } from "./tabs";
-export { Swatch } from "./swatch";
+export { Swatch, Cover } from "./swatch";

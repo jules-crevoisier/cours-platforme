@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { AppShell } from "@/components/app-shell";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { getCurrentUser } from "@/lib/session";
 import { getTheme } from "@/lib/theme";
 import "./globals.css";
 
-// Une seule famille, variable (graisse) ; next/font l'auto-héberge.
-const sans = Plus_Jakarta_Sans({ variable: "--ff-sans", subsets: ["latin"], display: "swap" });
-// Texte de cours : Inter, plus neutre et plus léger à la lecture que la police de l'interface.
-const read = Inter({ variable: "--ff-read", subsets: ["latin"], display: "swap" });
+// Trois voix : Inter (texte et interface), Bricolage Grotesque (titres, caractère éditorial), JetBrains Mono (codes, étiquettes).
+// next/font les auto-héberge.
+const sans = Inter({ variable: "--ff-sans", subsets: ["latin"], display: "swap" });
+const display = Bricolage_Grotesque({ variable: "--ff-display", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--ff-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Cours & SAÉ — BUT MMI", template: "%s — Cours & SAÉ" },
@@ -26,9 +27,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [user, theme] = await Promise.all([getCurrentUser(), getTheme()]);
 
   return (
-    <html lang="fr" data-theme={theme} className={`${sans.variable} ${read.variable} antialiased`}>
+    <html lang="fr" data-theme={theme} className={`${sans.variable} ${display.variable} ${mono.variable} antialiased`}>
       <head>
-        <meta name="theme-color" content={theme === "dark" ? "#16162a" : "#f6f6fb"} />
+        <meta name="theme-color" content={theme === "dark" ? "#1d1a15" : "#f4efe6"} />
       </head>
       <body className="min-h-[100dvh]">
         <a href="#contenu" className="skip-link">
