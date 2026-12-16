@@ -40,7 +40,7 @@ export default async function LoginPage() {
   return (
     <div className="grid gap-16 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-center lg:gap-24">
       <div className="flex min-w-0 flex-col gap-8">
-        <h1 className="text-4xl">Connexion</h1>
+        <h1 className="text-5xl">Connexion</h1>
         {external.length > 0 && (
           <>
             <ExternalProviders providers={external} />
@@ -86,14 +86,26 @@ export default async function LoginPage() {
   );
 }
 
-/** Composition décorative de carrés aux couleurs des compétences (quand la vitrine est vide) */
+/** Affiche de marque (quand la vitrine est vide) : aplat tomate, motif en ondes, grande typo et pastille surligneur */
 function Squares() {
-  const cells = ["--accent", "--sunken", "--c3", "--c1", "--ink", "--sunken", "--c4", "--accent", "--c5", "--sunken", "--c2", "--accent"];
   return (
-    <div aria-hidden="true" className="hidden grid-cols-4 gap-3 lg:grid">
-      {cells.map((c, i) => (
-        <span key={i} className="aspect-square rounded-2xl" style={{ background: `var(${c})` }} />
-      ))}
+    <div
+      aria-hidden="true"
+      className="relative hidden min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-edge p-8 lg:flex"
+      style={{ background: "#ff6a3d", color: "#17140f", boxShadow: "var(--stamp-lg)" }}
+    >
+      <span
+        className="absolute inset-0 opacity-[0.18]"
+        style={{ background: "repeating-radial-gradient(circle at 100% 100%, #17140f 0 2px, transparent 2px 18px)" }}
+      />
+      <span className="relative font-mono text-xs tracking-wide uppercase">BUT MMI · Troyes</span>
+      <p className="font-display relative text-6xl leading-[0.95] font-bold tracking-tighter">
+        Les cours,
+        <br />
+        les SAÉ,
+        <br />
+        <span className="bg-hi px-2">au même endroit.</span>
+      </p>
     </div>
   );
 }
